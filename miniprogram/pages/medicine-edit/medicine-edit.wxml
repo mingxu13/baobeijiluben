@@ -1,0 +1,137 @@
+<!--medicine-edit.wxml - 添加/编辑药品-->
+<navigation-bar title="{{isEdit ? '编辑药品' : '添加药品'}}" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="edit-container">
+
+    <!-- 图标 + 名称 -->
+    <view class="form-card">
+      <view class="form-row icon-row">
+        <view class="icon-preview" bindtap="onShowIconPicker">
+          <text class="icon-emoji">{{icon}}</text>
+          <text class="icon-change">点击更换</text>
+        </view>
+        <view class="name-input-wrap">
+          <input
+            class="name-input"
+            placeholder="药品名称 如：维生素B片"
+            placeholder-style="color: #ccc;"
+            value="{{name}}"
+            bindinput="onNameInput"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 用量 -->
+    <view class="form-card">
+      <view class="form-title">💊 用量</view>
+      <view class="form-row">
+        <input
+          class="form-input"
+          placeholder="如：1片、2粒、10ml"
+          placeholder-style="color: #ccc;"
+          value="{{dosage}}"
+          bindinput="onDosageInput"
+        />
+      </view>
+    </view>
+
+    <!-- 服用频率 -->
+    <view class="form-card">
+      <view class="form-title">🔄 服用频率</view>
+      <picker mode="selector" range="{{frequencyOptions}}" range-key="label" value="{{frequencyIndex}}" bindchange="onFrequencyChange">
+        <view class="picker-row">
+          <text class="picker-value">{{frequencyOptions[frequencyIndex].label}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 服用时间 -->
+    <view class="form-card">
+      <view class="form-title">⏰ 服用时间</view>
+      <view class="time-list">
+        <view class="time-item" wx:for="{{times}}" wx:key="index">
+          <picker mode="time" value="{{item}}" bindchange="onTimePickerChange" data-index="{{index}}">
+            <text class="time-value">{{item}}</text>
+          </picker>
+          <view class="time-delete" catchtap="onDeleteTime" data-index="{{index}}" wx:if="{{times.length > 1}}">✕</view>
+        </view>
+        <view class="time-add" bindtap="onAddTime" wx:if="{{times.length < 6}}">
+          <text class="time-add-icon">+</text>
+          <text class="time-add-text">添加时间</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 起止日期 -->
+    <view class="form-card">
+      <view class="form-title">📅 起止日期</view>
+      <view class="date-row">
+        <view class="date-label">开始日期</view>
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+          <view class="date-value">{{startDate}}</view>
+        </picker>
+      </view>
+      <view class="date-row">
+        <view class="date-label">结束日期</view>
+        <view class="date-right">
+          <picker mode="date" value="{{endDate}}" start="{{startDate}}" bindchange="onEndDateChange">
+            <view class="date-value">{{endDate || '长期服用'}}</view>
+          </picker>
+          <view wx:if="{{endDate}}" class="date-clear" catchtap="onClearEndDate">清除</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-card">
+      <view class="form-title">📝 备注</view>
+      <view class="form-row">
+        <input
+          class="form-input"
+          placeholder="如：饭后服用、需空腹等"
+          placeholder-style="color: #ccc;"
+          value="{{note}}"
+          bindinput="onNoteInput"
+        />
+      </view>
+    </view>
+
+    <!-- 启用状态（编辑模式） -->
+    <view wx:if="{{isEdit}}" class="form-card">
+      <view class="toggle-row" bindtap="onToggleEnabled">
+        <view class="toggle-label">启用提醒</view>
+        <view class="toggle-switch {{enabled ? 'on' : ''}}">
+          <view class="toggle-thumb"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="onSave">
+      {{isEdit ? '保存修改' : '添加药品'}}
+    </view>
+
+    <view class="bottom-safe"></view>
+  </view>
+</scroll-view>
+
+<!-- 图标选择弹窗 -->
+<view wx:if="{{showIconPicker}}" class="modal-mask" bindtap="onHideIconPicker">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">选择图标</view>
+    <view class="modal-grid">
+      <view
+        class="modal-item {{icon === item ? 'active' : ''}}"
+        wx:for="{{icons}}"
+        wx:key="*this"
+        bindtap="onSelectIcon"
+        data-icon="{{item}}"
+      >
+        <text class="modal-item-icon">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

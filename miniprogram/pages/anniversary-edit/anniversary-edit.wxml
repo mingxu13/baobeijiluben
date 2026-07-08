@@ -1,0 +1,75 @@
+<!--anniversary-edit.wxml - 添加/编辑纪念日-->
+<navigation-bar title="{{isEdit ? '编辑纪念日' : '添加纪念日'}}" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="form-container">
+
+    <!-- 图标选择 -->
+    <view class="form-card">
+      <view class="form-label">选择图标</view>
+      <view class="icon-grid">
+        <view
+          class="icon-item {{icon === item ? 'active' : ''}}"
+          wx:for="{{iconList}}"
+          wx:key="*this"
+          bindtap="onPickIcon"
+          data-icon="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <view class="form-card">
+      <view class="form-label">纪念日名称</view>
+      <input
+        class="form-input"
+        placeholder="如：结婚纪念日、宝宝生日"
+        value="{{title}}"
+        bindinput="onTitleInput"
+        maxlength="20"
+      />
+    </view>
+
+    <!-- 日期 -->
+    <view class="form-card">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="form-picker">
+          <text class="picker-text {{date ? '' : 'placeholder'}}">{{date || '选择日期'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 重复 -->
+    <view class="form-card">
+      <view class="form-row" bindtap="onToggleRepeat">
+        <view class="form-label" style="margin-bottom: 0;">每年重复</view>
+        <view class="form-switch {{repeat === 'yearly' ? 'on' : ''}}">
+          <view class="switch-dot"></view>
+        </view>
+      </view>
+      <view class="form-hint">开启后每年提醒（如生日、纪念日）</view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-card">
+      <view class="form-label">备注（可选）</view>
+      <textarea
+        class="form-textarea"
+        placeholder="添加备注..."
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="100"
+        auto-height
+      ></textarea>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="onSave">保存</view>
+
+    <!-- 删除按钮（编辑模式） -->
+    <view wx:if="{{isEdit}}" class="delete-btn" bindtap="onDelete">删除此纪念日</view>
+
+  </view>
+</scroll-view>

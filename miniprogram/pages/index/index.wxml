@@ -1,0 +1,78 @@
+<!--index.wxml-->
+<navigation-bar title="照片故事" back="{{false}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <view class="empty-icon">📷</view>
+    <view class="empty-title">还没有记录哦</view>
+    <view class="empty-desc">点击下方按钮，开始记录每一个珍贵瞬间</view>
+    <view class="empty-btn" bindtap="goToAdd">添加第一条记录</view>
+  </view>
+
+  <!-- 时间线列表 -->
+  <view class="timeline" wx:else>
+    <block wx:for="{{groups}}" wx:key="date">
+      <!-- 日期标题 -->
+      <view class="date-header">
+        <view class="date-dot"></view>
+        <view class="date-info">
+          <text class="date-text">{{item.friendlyDate}}</text>
+          <text class="date-year">{{item.year}}</text>
+        </view>
+      </view>
+
+      <!-- 该日期下的记录 -->
+      <view class="record-list">
+        <block wx:for="{{item.records}}" wx:for-item="record" wx:key="id">
+          <view class="record-card" bindtap="goToDetail" data-id="{{record.id}}">
+            <view class="record-media-wrap">
+              <!-- 图片类型 或 旧数据无mediaType -->
+              <image
+                wx:if="{{!record.mediaType || record.mediaType === 'image'}}"
+                class="record-image"
+                src="{{record.imagePath}}"
+                mode="aspectFill"
+                lazy-load
+              ></image>
+              <!-- 视频类型：使用封面缩略图 -->
+              <image
+                wx:if="{{record.mediaType === 'video'}}"
+                class="record-image"
+                src="{{record.imagePath}}"
+                mode="aspectFill"
+                lazy-load
+              ></image>
+              <!-- 视频类型无封面时的占位 -->
+              <view
+                wx:if="{{record.mediaType === 'video' && !record.imagePath}}"
+                class="record-video-placeholder"
+              >
+                <text class="placeholder-icon">🎬</text>
+              </view>
+              <!-- 视频播放图标 -->
+              <view class="video-badge" wx:if="{{record.mediaType === 'video'}}">
+                <view class="play-icon">▶</view>
+              </view>
+            </view>
+            <view class="record-info">
+              <view class="record-story" wx:if="{{record.story}}">{{record.story}}</view>
+              <view class="record-time">
+                <text class="time-icon">🕐</text>
+                <text>{{record.recordTime}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </block>
+
+    <!-- 底部留白 -->
+    <view class="bottom-space"></view>
+  </view>
+</scroll-view>
+
+<!-- 悬浮添加按钮 -->
+<view class="fab-btn" bindtap="goToAdd">
+  <view class="fab-icon">+</view>
+</view>

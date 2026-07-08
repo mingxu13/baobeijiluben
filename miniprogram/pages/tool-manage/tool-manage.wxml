@@ -1,0 +1,29 @@
+<!--tool-manage.wxml-->
+<navigation-bar title="工具箱管理" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="manage-container">
+    <view class="tip-bar">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">开启后工具将显示在「工具」页面中</text>
+    </view>
+
+    <view class="tool-list">
+      <view class="tool-row" wx:for="{{tools}}" wx:key="id">
+        <view class="tool-left">
+          <text class="tool-icon">{{item.icon}}</text>
+          <view class="tool-info">
+            <view class="tool-name">{{item.title}}</view>
+            <view class="tool-desc">{{item.desc}}</view>
+          </view>
+        </view>
+        <switch
+          checked="{{item.visible}}"
+          color="#FF8BA7"
+          bindchange="onToggle"
+          data-id="{{item.id}}"
+        />
+      </view>
+    </view>
+  </view>
+</scroll-view>

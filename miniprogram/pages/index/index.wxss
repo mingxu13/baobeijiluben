@@ -1,0 +1,210 @@
+/**index.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF5F5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 160rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 60rpx;
+  text-align: center;
+  padding: 0 80rpx;
+}
+
+.empty-btn {
+  background: linear-gradient(135deg, #FF8BA7 0%, #FFC3A0 100%);
+  color: white;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 24rpx 64rpx;
+  border-radius: 50rpx;
+}
+
+/* 时间线 */
+.timeline {
+  padding: 30rpx 30rpx 30rpx 50rpx;
+}
+
+.date-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 20rpx;
+  margin-top: 20rpx;
+  position: relative;
+}
+
+.date-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #FF8BA7;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.date-info {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.date-text {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.date-year {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 记录卡片列表 */
+.record-list {
+  padding-left: 30rpx;
+  border-left: 4rpx solid #FFD6E0;
+  margin-left: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.record-card {
+  background: white;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 139, 167, 0.12);
+}
+
+.record-image {
+  width: 100%;
+  height: 400rpx;
+}
+
+.record-video-cover {
+  width: 100%;
+  height: 400rpx;
+  pointer-events: none;
+}
+
+.record-video-placeholder {
+  width: 100%;
+  height: 400rpx;
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+}
+
+.record-media-wrap {
+  position: relative;
+}
+
+.video-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-icon {
+  color: white;
+  font-size: 32rpx;
+  margin-left: 4rpx;
+}
+
+.record-info {
+  padding: 24rpx 28rpx;
+}
+
+.record-story {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.record-time {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+.time-icon {
+  margin-right: 6rpx;
+  font-size: 24rpx;
+}
+
+.bottom-space {
+  height: 160rpx;
+}
+
+/* 悬浮按钮 */
+.fab-btn {
+  position: fixed;
+  right: 50rpx;
+  bottom: 180rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF8BA7 0%, #FFC3A0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 30rpx rgba(255, 139, 167, 0.4);
+}
+
+.fab-icon {
+  font-size: 56rpx;
+  color: white;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -4rpx;
+}

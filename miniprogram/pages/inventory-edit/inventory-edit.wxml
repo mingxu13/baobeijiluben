@@ -1,0 +1,85 @@
+<!--inventory-edit.wxml - 添加/编辑物品-->
+<navigation-bar title="{{isEdit ? '编辑物品' : '添加物品'}}" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="edit-container">
+
+    <!-- 预览卡片 -->
+    <view class="preview-card" style="background: {{selectedColor}};">
+      <text class="preview-name">{{name || '物品名称'}}</text>
+      <text class="preview-count">{{count}}</text>
+      <text wx:if="{{remark}}" class="preview-remark">{{remark}}</text>
+    </view>
+
+    <!-- 表单 -->
+    <view class="form-card">
+      <!-- 名称 -->
+      <view class="form-item">
+        <text class="form-label">物品名称</text>
+        <input
+          class="form-input"
+          placeholder="如：山茶花 NB"
+          placeholder-style="color: #ccc;"
+          value="{{name}}"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="form-divider"></view>
+
+      <!-- 数量 -->
+      <view class="form-item">
+        <text class="form-label">数量</text>
+        <view class="count-control">
+          <view class="ctrl-btn" bindtap="onDecrement">－</view>
+          <input
+            class="count-input"
+            type="number"
+            value="{{count}}"
+            bindinput="onCountInput"
+          />
+          <view class="ctrl-btn" bindtap="onIncrement">＋</view>
+        </view>
+      </view>
+
+      <view class="form-divider"></view>
+
+      <!-- 备注 -->
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <input
+          class="form-input"
+          placeholder="如：码数偏小（选填）"
+          placeholder-style="color: #ccc;"
+          value="{{remark}}"
+          bindinput="onRemarkInput"
+        />
+      </view>
+
+      <view class="form-divider"></view>
+
+      <!-- 颜色选择 -->
+      <view class="form-item column">
+        <text class="form-label">卡片颜色</text>
+        <view class="color-grid">
+          <view
+            class="color-dot {{selectedColor === item ? 'active' : ''}}"
+            wx:for="{{colors}}"
+            wx:key="*this"
+            style="background: {{item}};"
+            bindtap="onSelectColor"
+            data-color="{{item}}"
+          >
+            <text wx:if="{{selectedColor === item}}" class="color-check">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="onSave">
+      {{isEdit ? '保存修改' : '添加物品'}}
+    </view>
+
+  </view>
+</scroll-view>

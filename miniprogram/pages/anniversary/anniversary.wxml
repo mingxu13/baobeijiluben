@@ -1,0 +1,70 @@
+<!--anniversary.wxml - 纪念日倒数-->
+<navigation-bar title="纪念日" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="ann-container">
+
+    <!-- 最近的纪念日（大卡片） -->
+    <view wx:if="{{nearestItem}}" class="hero-card">
+      <view class="hero-icon">{{nearestItem.icon}}</view>
+      <view class="hero-title">{{nearestItem.title}}</view>
+      <view class="hero-days-row">
+        <text wx:if="{{nearestItem.daysLeft > 0}}" class="hero-days">{{nearestItem.daysLeft}}</text>
+        <text wx:elif="{{nearestItem.daysLeft === 0}}" class="hero-days today">🎉</text>
+        <text wx:else class="hero-days passed">{{nearestItem.daysPassed}}</text>
+      </view>
+      <view class="hero-label">
+        <text wx:if="{{nearestItem.daysLeft > 0}}">天后到来</text>
+        <text wx:elif="{{nearestItem.daysLeft === 0}}">就是今天！</text>
+        <text wx:else>天已过去</text>
+      </view>
+      <view class="hero-date">{{nearestItem.dateStr}}</view>
+      <view wx:if="{{nearestItem.years > 0}}" class="hero-years">第 {{nearestItem.years + 1}} 年</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{list.length === 0}}" class="empty-state">
+      <view class="empty-icon">📅</view>
+      <view class="empty-text">还没有纪念日</view>
+      <view class="empty-hint">点击右下角按钮添加一个吧</view>
+    </view>
+
+    <!-- 纪念日列表 -->
+    <view wx:if="{{list.length > 0}}" class="ann-list">
+      <view class="section-title">全部纪念日</view>
+      <view
+        class="ann-card"
+        wx:for="{{list}}"
+        wx:key="id"
+        bindtap="onEditItem"
+        data-id="{{item.id}}"
+      >
+        <view class="ann-card-icon">{{item.icon}}</view>
+        <view class="ann-card-info">
+          <view class="ann-card-title">{{item.title}}</view>
+          <view class="ann-card-date">{{item.dateStr}}{{item.repeat === 'yearly' ? ' · 每年' : ''}}</view>
+        </view>
+        <view class="ann-card-right">
+          <view wx:if="{{item.daysLeft > 0}}" class="ann-card-days future">
+            <text class="days-num">{{item.daysLeft}}</text>
+            <text class="days-unit">天后</text>
+          </view>
+          <view wx:elif="{{item.daysLeft === 0}}" class="ann-card-days today">
+            <text class="days-num">今天</text>
+          </view>
+          <view wx:else class="ann-card-days past">
+            <text class="days-num">{{item.daysPassed}}</text>
+            <text class="days-unit">天前</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-safe"></view>
+  </view>
+</scroll-view>
+
+<!-- 添加按钮 -->
+<view class="fab-btn" bindtap="onAdd">
+  <text class="fab-icon">+</text>
+</view>

@@ -1,0 +1,139 @@
+<!--profile.wxml-->
+<navigation-bar title="我的" back="{{false}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="profile-container">
+    <!-- 头像区域 -->
+    <view class="avatar-section">
+      <view class="avatar-circle">
+        <image class="avatar-img" src="/images/avatar_me.jpg" mode="aspectFit"></image>
+      </view>
+      <view class="avatar-name">宝贝记录本</view>
+      <view class="avatar-desc">记录每一个珍贵瞬间</view>
+    </view>
+
+    <!-- 数据安全提醒横幅 -->
+    <view wx:if="{{showBanner}}" class="backup-reminder-banner" bindtap="onBannerTap">
+      <view class="reminder-left">
+        <text class="reminder-icon">💾</text>
+        <view class="reminder-content">
+          <text class="reminder-title">数据仅保存在本地</text>
+          <text class="reminder-desc">换手机或重装前，记得先备份</text>
+        </view>
+      </view>
+      <view class="reminder-close" catchtap="onCloseBanner">
+        <text class="reminder-close-icon">✕</text>
+      </view>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="menu-card">
+      <view class="menu-item" bindtap="onToolManage">
+        <text class="menu-icon">🧰</text>
+        <text class="menu-text">工具箱管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="onDataBackup">
+        <text class="menu-icon">☁️</text>
+        <text class="menu-text">数据备份</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item">
+        <text class="menu-icon">📊</text>
+        <text class="menu-text">数据统计</text>
+        <text class="menu-tag">即将上线</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-tag">即将上线</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 首次启动备份引导弹窗 -->
+<view wx:if="{{showGuide}}" class="guide-mask" bindtap="onCloseGuide">
+  <view class="guide-modal" catchtap="noop">
+    <view class="guide-header">
+      <text class="guide-header-icon">📋</text>
+      <text class="guide-header-title">数据安全提醒</text>
+    </view>
+    <view class="guide-body">
+      <text class="guide-text">你的所有记录都保存在手机本地，</text>
+      <text class="guide-text">卸载小程序后数据将丢失。</text>
+      <text class="guide-text guide-text-em">建议定期导出备份码，</text>
+      <text class="guide-text guide-text-em">保存到备忘录或发送给好友。</text>
+    </view>
+    <view class="guide-actions">
+      <view class="guide-btn secondary" bindtap="onCloseGuide">知道了</view>
+      <view class="guide-btn primary" bindtap="onGoBackup">去备份</view>
+    </view>
+  </view>
+</view>
+
+<!-- 数据备份弹窗 -->
+<view wx:if="{{showBackup}}" class="backup-mask" bindtap="onHideBackup">
+  <view class="backup-modal" catchtap="noop">
+    <!-- 标题 -->
+    <view class="backup-title">数据备份</view>
+
+    <!-- Tab切换 -->
+    <view class="backup-tabs">
+      <view class="backup-tab {{backupMode === 'export' ? 'active' : ''}}" bindtap="onSwitchToExport">导出数据</view>
+      <view class="backup-tab {{backupMode === 'import' ? 'active' : ''}}" bindtap="onSwitchToImport">导入数据</view>
+    </view>
+
+    <!-- 导出模式 -->
+    <block wx:if="{{backupMode === 'export'}}">
+      <view class="backup-info">
+        <text class="backup-info-text">共 {{backupSummary.keyCount}} 项数据，{{backupSummary.dataSize}}</text>
+      </view>
+      <view class="backup-code-box">
+        <view class="backup-code" user-select="{{true}}">{{backupCode}}</view>
+      </view>
+      <view class="backup-actions">
+        <view class="backup-btn primary" bindtap="onCopyBackup">复制备份码</view>
+        <view class="backup-btn cancel" bindtap="onHideBackup">关闭</view>
+      </view>
+      <view class="backup-tip">复制后保存到备忘录或发给好友，重装后可恢复</view>
+    </block>
+
+    <!-- 导入模式 -->
+    <block wx:if="{{backupMode === 'import'}}">
+      <view class="backup-info">
+        <text class="backup-info-text">粘贴之前导出的备份码即可恢复数据</text>
+      </view>
+      <textarea
+        class="backup-textarea"
+        placeholder="在此粘贴备份码..."
+        placeholder-style="color: #ccc;"
+        value="{{importCode}}"
+        bindinput="onImportInput"
+        maxlength="-1"
+      ></textarea>
+      <view class="backup-actions">
+        <view class="backup-btn secondary" bindtap="onPasteImport">粘贴</view>
+        <view class="backup-btn primary" bindtap="onConfirmImport">恢复数据</view>
+      </view>
+      <view class="backup-tip">⚠️ 恢复将覆盖当前所有数据</view>
+    </block>
+  </view>
+</view>
+
+<!-- 自定义二次确认弹窗（与 backup-mask 平级，避免嵌套 fixed 层在 Skyline 下同帧销毁引发 hit-test 残留） -->
+<view wx:if="{{showConfirm}}" class="confirm-mask" catchtap="noop">
+  <view class="confirm-modal">
+    <view class="confirm-title">恢复数据</view>
+    <view class="confirm-content">恢复将覆盖当前所有数据，确定继续吗？</view>
+    <view class="confirm-actions">
+      <view class="confirm-btn cancel" bindtap="onCancelConfirm">取消</view>
+      <view class="confirm-btn danger" bindtap="onDoImport">确定</view>
+    </view>
+  </view>
+</view>

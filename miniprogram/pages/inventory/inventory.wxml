@@ -1,0 +1,108 @@
+<!--inventory.wxml - 我的存量-->
+<navigation-bar title="我的存量" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="inv-container">
+
+    <!-- 统计卡片 -->
+    <view class="stats-card">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="stats-num">{{overallStats.categoryCount}}</text>
+          <text class="stats-label">分类</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num">{{overallStats.itemCount}}</text>
+          <text class="stats-label">物品种类</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num">{{overallStats.totalCount}}</text>
+          <text class="stats-label">总数量</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类列表 -->
+    <block wx:for="{{categoryStats}}" wx:key="category.id">
+      <view class="category-section">
+        <!-- 分类头 -->
+        <view class="category-header">
+          <view class="category-name">{{item.category.name}}</view>
+          <view class="category-meta">{{item.itemCount}}类物品 共计{{item.totalCount}}</view>
+          <view class="category-actions">
+            <view class="action-btn" bindtap="onAddItem" data-categoryid="{{item.category.id}}">+</view>
+            <view class="action-btn delete" bindtap="onDeleteCategory" data-id="{{item.category.id}}" data-name="{{item.category.name}}">✕</view>
+          </view>
+        </view>
+
+        <!-- 物品网格 -->
+        <view class="item-grid">
+          <view
+            class="item-card"
+            style="background: {{card.color}};"
+            wx:for="{{item.items}}"
+            wx:for-item="card"
+            wx:key="id"
+            bindtap="onEditItem"
+            data-id="{{card.id}}"
+            bindlongpress="onItemLongpress"
+            data-name="{{card.name}}"
+          >
+            <view class="card-top">
+              <text class="card-name">{{card.name}}<text wx:if="{{card.remark}}" class="card-remark">({{card.remark}})</text></text>
+            </view>
+            <text class="card-count">{{card.count}}</text>
+            <view class="card-bottom">
+              <view class="count-btn" catchtap="onDecrement" data-id="{{card.id}}">－</view>
+              <view class="count-btn" catchtap="onIncrement" data-id="{{card.id}}">＋</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 分类空状态 -->
+        <view wx:if="{{item.items.length === 0}}" class="category-empty">
+          <text>暂无物品，点击 + 添加</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 全局空状态 -->
+    <view wx:if="{{categoryStats.length === 0}}" class="empty-state">
+      <view class="empty-icon">📦</view>
+      <view class="empty-text">还没有添加任何分类</view>
+      <view class="empty-hint">点击下方按钮创建你的第一个分类吧</view>
+    </view>
+
+    <view class="bottom-safe"></view>
+  </view>
+</scroll-view>
+
+<!-- 添加分类按钮 -->
+<view class="fab-btn" bindtap="onShowAddCategory">
+  <text class="fab-icon">+</text>
+</view>
+
+<!-- 添加分类弹窗 -->
+<view wx:if="{{showAddCategory}}" class="modal-mask" bindtap="onHideAddCategory">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">新建分类</view>
+    <view class="modal-input-wrap">
+      <input
+        class="modal-input"
+        placeholder="输入分类名称，如：NB码纸尿裤"
+        placeholder-style="color: #ccc;"
+        value="{{categoryInput}}"
+        bindinput="onCategoryInput"
+        bindconfirm="onConfirmAddCategory"
+        focus="{{showAddCategory}}"
+        confirm-type="done"
+      />
+    </view>
+    <view class="modal-actions">
+      <view class="modal-btn cancel" bindtap="onHideAddCategory">取消</view>
+      <view class="modal-btn confirm" bindtap="onConfirmAddCategory">确定</view>
+    </view>
+  </view>
+</view>

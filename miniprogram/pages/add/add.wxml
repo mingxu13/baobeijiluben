@@ -1,0 +1,91 @@
+<!--add.wxml-->
+<navigation-bar title="添加记录" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="form-container">
+
+    <!-- 选择媒体区域 -->
+    <view class="section">
+      <view class="section-title">📸 选择照片/视频</view>
+
+      <!-- 未选择时：两个按钮 -->
+      <view class="media-picker-row" wx:if="{{!hasMedia}}">
+        <view class="media-picker-item" bindtap="chooseImage">
+          <view class="picker-icon">📷</view>
+          <view class="picker-text">拍照/选照片</view>
+        </view>
+        <view class="media-picker-item" bindtap="chooseVideo">
+          <view class="picker-icon">🎬</view>
+          <view class="picker-text">录制/选视频</view>
+        </view>
+      </view>
+
+      <!-- 已选择图片：图片预览 -->
+      <view class="image-preview" wx:if="{{hasMedia && mediaType === 'image'}}">
+        <image class="preview-img" src="{{imagePath}}" mode="aspectFill"></image>
+        <view class="remove-btn" bindtap="removeMedia">✕</view>
+      </view>
+
+      <!-- 已选择视频：视频预览 -->
+      <view class="video-preview" wx:if="{{hasMedia && mediaType === 'video'}}">
+        <video
+          class="preview-video"
+          src="{{videoPath}}"
+          poster="{{imagePath}}"
+          controls="{{true}}"
+          object-fit="cover"
+          show-center-play-btn="{{true}}"
+          show-play-btn="{{true}}"
+        ></video>
+        <view class="remove-btn" bindtap="removeMedia">✕</view>
+        <view class="video-duration-tag" wx:if="{{durationText}}">🎬 {{durationText}}</view>
+      </view>
+    </view>
+
+    <!-- 故事备注 -->
+    <view class="section">
+      <view class="section-title">✏️ 记录故事</view>
+      <view class="textarea-wrapper">
+        <textarea
+          class="story-input"
+          placeholder="记录下这个瞬间背后的故事..."
+          placeholder-style="color: #ccc;"
+          maxlength="500"
+          value="{{story}}"
+          bindinput="onStoryInput"
+          auto-height
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 日期时间选择 -->
+    <view class="section">
+      <view class="section-title">📅 时间记录</view>
+
+      <view class="datetime-row">
+        <picker mode="date" value="{{recordDate}}" bindchange="onDateChange">
+          <view class="datetime-picker">
+            <text class="datetime-label">日期</text>
+            <text class="datetime-value">{{recordDate}}</text>
+            <text class="datetime-arrow">›</text>
+          </view>
+        </picker>
+
+        <picker mode="time" value="{{recordTime}}" bindchange="onTimeChange">
+          <view class="datetime-picker">
+            <text class="datetime-label">时间</text>
+            <text class="datetime-value">{{recordTime}}</text>
+            <text class="datetime-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="saveRecord">保存记录</view>
+
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-safe"></view>
+</scroll-view>

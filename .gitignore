@@ -1,0 +1,14 @@
+# OS 生成的文件
+.DS_Store
+
+# 依赖目录
+node_modules/
+
+# 小程序 npm 构建产物
+miniprogram/miniprogram_npm/
+
+# AI 助手私有记忆（不对外共享）
+.codebuddy/memory/
+
+# 日志
+*.log

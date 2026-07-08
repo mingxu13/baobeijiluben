@@ -1,0 +1,127 @@
+<!--gift-detail.wxml - 联系人人情详情-->
+<navigation-bar title="{{name}}" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+
+  <!-- 联系人汇总卡片 -->
+  <view class="summary-card">
+    <view class="summary-avatar">
+      <text class="avatar-char">{{name[0]}}</text>
+    </view>
+    <view class="summary-name">{{name}}</view>
+
+    <view class="summary-stats">
+      <view class="stat-col">
+        <view class="stat-num send-num">¥{{totalSend}}</view>
+        <view class="stat-txt">我送出</view>
+      </view>
+      <view class="stat-vs">VS</view>
+      <view class="stat-col">
+        <view class="stat-num receive-num">¥{{totalReceive}}</view>
+        <view class="stat-txt">我收到</view>
+      </view>
+    </view>
+
+    <!-- 状态标记 -->
+    <view class="balance-status balanced" wx:if="{{isBalanced}}">
+      ✅ 双方礼金一致，互相平衡
+    </view>
+    <view class="balance-status deficit" wx:elif="{{balance < 0}}">
+      📤 我多送了 ¥{{0 - balance}}，对方还欠人情
+    </view>
+    <view class="balance-status surplus" wx:elif="{{balance > 0}}">
+      📥 我多收了 ¥{{balance}}，还需回礼
+    </view>
+    <view class="balance-status neutral" wx:elif="{{totalSend === 0 && totalReceive === 0}}">
+      暂无记录
+    </view>
+    <view class="balance-status neutral" wx:elif="{{totalSend === 0}}">
+      📥 只有收到记录，共 ¥{{totalReceive}}
+    </view>
+    <view class="balance-status neutral" wx:elif="{{totalReceive === 0}}">
+      📤 只有送出记录，共 ¥{{totalSend}}
+    </view>
+
+    <!-- 快捷添加 -->
+    <view class="quick-add-row">
+      <view class="quick-add-btn send-btn" bindtap="onAddSend">🎁 记送出</view>
+      <view class="quick-add-btn receive-btn" bindtap="onAddReceive">🧧 记收到</view>
+    </view>
+  </view>
+
+  <!-- 按原因对比 -->
+  <view class="compare-section" wx:if="{{reasonGroups.length > 0}}">
+    <view class="compare-title">📊 按原因对比</view>
+    <view class="compare-card" wx:for="{{reasonGroups}}" wx:key="reason">
+      <view class="compare-header">
+        <text class="compare-reason">{{item.reason}}</text>
+        <view class="compare-tag balanced" wx:if="{{item.isBalanced}}">已平衡 ✓</view>
+        <view class="compare-tag deficit" wx:elif="{{item.totalSend > 0 && item.totalReceive > 0 && item.balance < 0}}">多送 ¥{{0 - item.balance}}</view>
+        <view class="compare-tag surplus" wx:elif="{{item.totalSend > 0 && item.totalReceive > 0 && item.balance > 0}}">多收 ¥{{item.balance}}</view>
+      </view>
+      <view class="compare-row">
+        <view class="compare-col">
+          <text class="compare-label">送出</text>
+          <text class="compare-amount send-amount">¥{{item.totalSend}}</text>
+        </view>
+        <view class="compare-arrow">⇄</view>
+        <view class="compare-col">
+          <text class="compare-label">收到</text>
+          <text class="compare-amount receive-amount">¥{{item.totalReceive}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-section">
+    <view class="records-header">
+      <text class="records-title">📝 往来记录</text>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-tab="all">
+        全部 ({{records.length}})
+      </view>
+      <view class="tab-item {{activeTab === 'send' ? 'active' : ''}}" bindtap="onTabChange" data-tab="send">
+        送出
+      </view>
+      <view class="tab-item {{activeTab === 'receive' ? 'active' : ''}}" bindtap="onTabChange" data-tab="receive">
+        收到
+      </view>
+    </view>
+
+    <!-- 记录条目 -->
+    <view class="record-item" wx:for="{{filteredRecords}}" wx:key="id">
+      <view class="record-main" bindtap="onEditRecord" data-id="{{item.id}}">
+        <view class="record-icon {{item.direction === 'send' ? 'send-icon' : 'receive-icon'}}">
+          {{item.direction === 'send' ? '🎁' : '🧧'}}
+        </view>
+        <view class="record-info">
+          <view class="record-top">
+            <text class="record-type">{{item.direction === 'send' ? '送出' : '收到'}}</text>
+            <text class="record-reason-tag">{{item.reason}}</text>
+          </view>
+          <view class="record-bottom">
+            <text class="record-date">{{item.date}}</text>
+            <text class="record-note" wx:if="{{item.note}}">· {{item.note}}</text>
+          </view>
+        </view>
+        <view class="record-amount {{item.direction === 'send' ? 'send-amount' : 'receive-amount'}}">
+          {{item.direction === 'send' ? '-' : '+'}}¥{{item.amount}}
+        </view>
+      </view>
+      <view class="record-actions">
+        <view class="action-link edit-link" bindtap="onEditRecord" data-id="{{item.id}}">编辑</view>
+        <view class="action-link delete-link" catchtap="onDeleteRecord" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="empty-records" wx:if="{{filteredRecords.length === 0}}">
+      <text class="empty-text">暂无记录</text>
+    </view>
+  </view>
+
+  <view class="bottom-safe"></view>
+</scroll-view>

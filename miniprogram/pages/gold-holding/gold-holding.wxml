@@ -1,0 +1,87 @@
+<!--gold-holding.wxml-->
+<navigation-bar title="{{isEdit ? '编辑持仓' : '添加持仓'}}" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="form-container">
+
+    <!-- 品种选择 -->
+    <view class="form-section">
+      <view class="form-label">黄金品种</view>
+      <picker mode="selector" range="{{goldTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="form-picker">
+          <text class="picker-value">{{goldTypes[typeIndex]}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 买入价格 -->
+    <view class="form-section">
+      <view class="form-label">买入价格 (元/克)</view>
+      <view class="form-input-wrap">
+        <text class="input-prefix">¥</text>
+        <input class="form-input" type="digit" placeholder="请输入买入价格"
+               value="{{buyPrice}}" bindinput="onPriceInput" />
+      </view>
+    </view>
+
+    <!-- 持有克数 -->
+    <view class="form-section">
+      <view class="form-label">持有克数</view>
+      <view class="form-input-wrap">
+        <input class="form-input" type="digit" placeholder="请输入持有克数"
+               value="{{grams}}" bindinput="onGramsInput" />
+        <text class="input-suffix">克</text>
+      </view>
+      <!-- 快捷克数 -->
+      <view class="quick-list">
+        <view class="quick-item {{grams === item ? 'active' : ''}}"
+              wx:for="{{quickGrams}}" wx:key="*this"
+              bindtap="onQuickGrams" data-value="{{item}}">
+          {{item}}克
+        </view>
+      </view>
+    </view>
+
+    <!-- 买入日期 -->
+    <view class="form-section">
+      <view class="form-label">买入日期</view>
+      <picker mode="date" value="{{buyDate}}" bindchange="onDateChange">
+        <view class="form-picker">
+          <text class="picker-value">{{buyDate}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-section">
+      <view class="form-label">备注</view>
+      <textarea class="form-textarea" placeholder="选填，如购买渠道、活动等"
+                value="{{note}}" bindinput="onNoteInput" maxlength="200"
+                auto-height />
+    </view>
+
+    <!-- 预览 -->
+    <view wx:if="{{buyPrice && grams}}" class="preview-card">
+      <view class="preview-title">📊 成本预览</view>
+      <view class="preview-row">
+        <text class="preview-label">买入总成本</text>
+        <text class="preview-value">¥ {{previewCost}}</text>
+      </view>
+      <view class="preview-row">
+        <text class="preview-label">买入单价</text>
+        <text class="preview-value">¥ {{previewPrice}} /克</text>
+      </view>
+      <view class="preview-row">
+        <text class="preview-label">持有克数</text>
+        <text class="preview-value">{{previewGrams}} 克</text>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="onSave">
+      <text>{{isEdit ? '保存修改' : '添加持仓'}}</text>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,294 @@
+/**medicine-edit.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF5F5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.edit-container {
+  padding: 24rpx 30rpx 40rpx;
+}
+
+/* 表单卡片 */
+.form-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(255, 139, 167, 0.08);
+}
+
+.form-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  padding: 12rpx 0;
+}
+
+/* 图标 + 名称 */
+.icon-row {
+  gap: 24rpx;
+}
+
+.icon-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.icon-emoji {
+  font-size: 56rpx;
+  margin-bottom: 8rpx;
+}
+
+.icon-change {
+  font-size: 20rpx;
+  color: #FF8BA7;
+}
+
+.name-input-wrap {
+  flex: 1;
+  background: #FFF5F5;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.name-input {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 频率选择 */
+.picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+/* 时间列表 */
+.time-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.time-item {
+  display: flex;
+  align-items: center;
+  background: #FFF5F5;
+  border-radius: 32rpx;
+  padding: 14rpx 24rpx;
+  gap: 12rpx;
+}
+
+.time-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FF6B8A;
+}
+
+.time-delete {
+  font-size: 24rpx;
+  color: #ccc;
+  padding: 2rpx 4rpx;
+}
+
+.time-add {
+  display: flex;
+  align-items: center;
+  border: 2rpx dashed #FFD6E0;
+  border-radius: 32rpx;
+  padding: 14rpx 24rpx;
+  gap: 8rpx;
+}
+
+.time-add-icon {
+  font-size: 28rpx;
+  color: #FF8BA7;
+  font-weight: 600;
+}
+
+.time-add-text {
+  font-size: 24rpx;
+  color: #FF8BA7;
+}
+
+/* 日期 */
+.date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #FFF0F3;
+}
+
+.date-row:last-child {
+  border-bottom: none;
+}
+
+.date-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.date-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.date-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.date-clear {
+  font-size: 24rpx;
+  color: #FF8BA7;
+  padding: 4rpx 12rpx;
+}
+
+/* 开关 */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.toggle-label {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.toggle-switch {
+  width: 96rpx;
+  height: 52rpx;
+  border-radius: 26rpx;
+  background: #ddd;
+  padding: 4rpx;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.toggle-switch.on {
+  background: linear-gradient(135deg, #FF8BA7, #FF6B8A);
+}
+
+.toggle-thumb {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s;
+}
+
+.toggle-switch.on .toggle-thumb {
+  margin-left: 44rpx;
+}
+
+/* 保存按钮 */
+.save-btn {
+  margin-top: 20rpx;
+  background: linear-gradient(135deg, #FF8BA7, #FF6B8A);
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  padding: 28rpx 0;
+  border-radius: 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 138, 0.3);
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 100%;
+  background: white;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 36rpx 60rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+
+.modal-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.modal-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 24rpx;
+  background: #FFF5F5;
+}
+
+.modal-item.active {
+  background: linear-gradient(135deg, #FF8BA7, #FF6B8A);
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 138, 0.3);
+}
+
+.modal-item-icon {
+  font-size: 44rpx;
+}
+
+.bottom-safe {
+  height: 60rpx;
+}

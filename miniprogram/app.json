@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tools/tools",
+    "pages/profile/profile",
+    "pages/add/add",
+    "pages/detail/detail",
+    "pages/gift/gift",
+    "pages/gift-add/gift-add",
+    "pages/gift-detail/gift-detail",
+    "pages/gold/gold",
+    "pages/gold-holding/gold-holding",
+    "pages/anniversary/anniversary",
+    "pages/anniversary-edit/anniversary-edit",
+    "pages/todo/todo",
+    "pages/medicine/medicine",
+    "pages/medicine-edit/medicine-edit",
+    "pages/inventory/inventory",
+    "pages/inventory-edit/inventory-edit",
+    "pages/tool-manage/tool-manage"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF8BA7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "照片故事",
+        "iconPath": "images/tab_photo.png",
+        "selectedIconPath": "images/tab_photo_active.png"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "工具",
+        "iconPath": "images/tab_tools.png",
+        "selectedIconPath": "images/tab_tools_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab_profile.png",
+        "selectedIconPath": "images/tab_profile_active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "tagNameStyleIsolation": "legacy",
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

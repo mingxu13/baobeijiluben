@@ -1,0 +1,172 @@
+/**gold-holding.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF5F5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.form-container {
+  padding: 24rpx;
+  padding-bottom: 60rpx;
+}
+
+/* ==================== 表单区块 ==================== */
+.form-section {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 139, 167, 0.08);
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 输入框 */
+.form-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f8f8f8;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  height: 88rpx;
+}
+
+.input-prefix {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FF8BA7;
+  margin-right: 12rpx;
+}
+
+.input-suffix {
+  font-size: 28rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+  height: 88rpx;
+}
+
+/* 选择器 */
+.form-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f8f8;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  height: 40rpx;
+}
+
+.picker-value {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 文本域 */
+.form-textarea {
+  width: 100%;
+  font-size: 28rpx;
+  color: #333;
+  background: #f8f8f8;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  min-height: 120rpx;
+}
+
+/* ==================== 快捷选择 ==================== */
+.quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.quick-item {
+  padding: 12rpx 28rpx;
+  background: #f8f8f8;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.quick-item.active {
+  background: linear-gradient(135deg, #FF8BA7 0%, #FF6B81 100%);
+  color: white;
+  font-weight: 500;
+}
+
+/* ==================== 预览卡片 ==================== */
+.preview-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 139, 167, 0.08);
+  border-left: 8rpx solid #FFD700;
+}
+
+.preview-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.preview-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.preview-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ==================== 保存按钮 ==================== */
+.save-btn {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  padding: 28rpx 0;
+  border-radius: 48rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 165, 0, 0.3);
+}
+
+.save-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}

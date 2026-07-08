@@ -1,0 +1,140 @@
+<!--todo.wxml - 待办清单-->
+<navigation-bar title="待办清单" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="todo-container">
+
+    <!-- 统计卡片 -->
+    <view class="stats-card">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="stats-num">{{stats.undone}}</text>
+          <text class="stats-label">待完成</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num done-color">{{stats.done}}</text>
+          <text class="stats-label">已完成</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num">{{stats.total}}</text>
+          <text class="stats-label">全部</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 输入框 -->
+    <view class="add-bar">
+      <view class="add-input-wrap">
+        <input
+          class="add-input"
+          placeholder="添加新的待办事项..."
+          placeholder-style="color: #ccc;"
+          value="{{inputValue}}"
+          bindinput="onInput"
+          bindconfirm="onAddTodo"
+          confirm-type="done"
+        />
+      </view>
+      <!-- 分类选择 -->
+      <view class="category-picker" bindtap="onShowCategoryPicker">
+        <text class="category-icon">{{currentCategoryIcon}}</text>
+        <text class="category-arrow">▾</text>
+      </view>
+      <view class="add-btn" bindtap="onAddTodo">添加</view>
+    </view>
+
+    <!-- 分类筛选 -->
+    <view class="filter-bar">
+      <view
+        class="filter-tag {{filterCategory === item.name ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="name"
+        bindtap="onFilterCategory"
+        data-name="{{item.name}}"
+      >
+        <text>{{item.icon}} {{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 待完成列表 -->
+    <view wx:if="{{undoneList.length > 0}}" class="todo-section">
+      <view class="section-title">待完成 ({{undoneList.length}})</view>
+      <view
+        class="todo-item"
+        wx:for="{{undoneList}}"
+        wx:key="id"
+      >
+        <view class="todo-check" bindtap="onToggle" data-id="{{item.id}}">
+          <view class="check-circle"></view>
+        </view>
+        <view class="todo-content">
+          <view class="todo-text">{{item.content}}</view>
+          <view class="todo-meta">
+            <text class="todo-category-tag">{{item.categoryIcon}} {{item.category}}</text>
+          </view>
+        </view>
+        <view class="todo-delete" bindtap="onDelete" data-id="{{item.id}}">✕</view>
+      </view>
+    </view>
+
+    <!-- 已完成列表 -->
+    <view wx:if="{{doneList.length > 0}}" class="todo-section">
+      <view class="section-header" bindtap="onToggleDoneVisible">
+        <view class="section-title" style="margin-bottom: 0;">已完成 ({{doneList.length}})</view>
+        <text class="toggle-icon">{{showDone ? '▾' : '▸'}}</text>
+      </view>
+      <block wx:if="{{showDone}}">
+        <view
+          class="todo-item done"
+          wx:for="{{doneList}}"
+          wx:key="id"
+        >
+          <view class="todo-check checked" bindtap="onToggle" data-id="{{item.id}}">
+            <view class="check-circle">
+              <text class="check-icon">✓</text>
+            </view>
+          </view>
+          <view class="todo-content">
+            <view class="todo-text line-through">{{item.content}}</view>
+          </view>
+          <view class="todo-delete" bindtap="onDelete" data-id="{{item.id}}">✕</view>
+        </view>
+        <view class="clear-done-btn" bindtap="onClearDone" wx:if="{{doneList.length > 0}}">
+          <text>清除已完成</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{undoneList.length === 0 && doneList.length === 0}}" class="empty-state">
+      <view class="empty-icon">✅</view>
+      <view class="empty-text">暂无待办事项</view>
+      <view class="empty-hint">在上方输入框添加你的第一条待办吧</view>
+    </view>
+
+    <view class="bottom-safe"></view>
+  </view>
+</scroll-view>
+
+<!-- 分类选择弹层 -->
+<view wx:if="{{showCategoryModal}}" class="modal-mask" bindtap="onHideCategoryPicker">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">选择分类</view>
+    <view class="modal-grid">
+      <view
+        class="modal-item {{addCategory === item.name ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="name"
+        wx:if="{{item.name !== '全部'}}"
+        bindtap="onSelectCategory"
+        data-name="{{item.name}}"
+        data-icon="{{item.icon}}"
+      >
+        <text class="modal-item-icon">{{item.icon}}</text>
+        <text class="modal-item-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

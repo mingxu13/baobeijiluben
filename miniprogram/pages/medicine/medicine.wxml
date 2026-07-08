@@ -1,0 +1,174 @@
+<!--medicine.wxml - 吃药提醒-->
+<navigation-bar title="吃药提醒" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="med-container">
+
+    <!-- 统计卡片 -->
+    <view class="stats-card">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="stats-num">{{stats.todayTaken}}</text>
+          <text class="stats-label">已服药</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num">{{stats.todayTotal}}</text>
+          <text class="stats-label">今日总次</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num">{{stats.activeMedicines}}</text>
+          <text class="stats-label">用药中</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订阅提醒状态 -->
+    <view wx:if="{{templateConfigured && stats.activeMedicines > 0}}" class="subscribe-bar">
+      <view wx:if="{{subscribeCount > 0}}" class="subscribe-info">
+        <text class="subscribe-icon">🔔</text>
+        <text class="subscribe-text">微信提醒已开启（剩余{{subscribeCount}}次）</text>
+        <view class="subscribe-btn-small" bindtap="onSubscribeRemind">续订</view>
+      </view>
+      <view wx:else class="subscribe-warn" bindtap="onSubscribeRemind">
+        <text class="subscribe-icon">🔕</text>
+        <text class="subscribe-text">微信提醒未开启，点击开启</text>
+        <text class="subscribe-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 周日历 -->
+    <view class="calendar-bar">
+      <view
+        class="calendar-day {{item.isToday ? 'today' : ''}} {{selectedDate === item.date ? 'selected' : ''}} {{item.allDone && item.totalCount > 0 ? 'all-done' : ''}}"
+        wx:for="{{calendar}}"
+        wx:key="date"
+        bindtap="onSelectDate"
+        data-date="{{item.date}}"
+      >
+        <text class="cal-weekday">{{item.weekday}}</text>
+        <text class="cal-day">{{item.dayLabel}}</text>
+        <view wx:if="{{item.totalCount > 0}}" class="cal-dot-row">
+          <view class="cal-dot {{item.allDone ? 'done' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tab切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'today' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="today">
+        <text>{{selectedDateLabel}}用药</text>
+      </view>
+      <view class="tab-item {{activeTab === 'manage' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="manage">
+        <text>药品管理</text>
+      </view>
+    </view>
+
+    <!-- 今日用药视图 -->
+    <block wx:if="{{activeTab === 'today'}}">
+      <!-- 未服药 -->
+      <view wx:if="{{undoneList.length > 0}}" class="med-section">
+        <view class="section-title">待服药 ({{undoneList.length}})</view>
+        <view
+          class="med-item"
+          wx:for="{{undoneList}}"
+          wx:key="index"
+        >
+          <view class="med-check" bindtap="onTakeMedicine" data-medicineid="{{item.medicine.id}}" data-time="{{item.scheduledTime}}">
+            <view class="check-circle">
+              <text class="med-icon-emoji">{{item.medicine.icon}}</text>
+            </view>
+          </view>
+          <view class="med-info">
+            <view class="med-name">{{item.medicine.name}}</view>
+            <view class="med-detail">
+              <text class="med-dosage">{{item.medicine.dosage}}</text>
+              <text class="med-time-tag">⏰ {{item.scheduledTime}}</text>
+            </view>
+          </view>
+          <view class="take-btn" bindtap="onTakeMedicine" data-medicineid="{{item.medicine.id}}" data-time="{{item.scheduledTime}}">
+            服药
+          </view>
+        </view>
+      </view>
+
+      <!-- 已服药 -->
+      <view wx:if="{{doneList.length > 0}}" class="med-section">
+        <view class="section-header" bindtap="onToggleDone">
+          <view class="section-title" style="margin-bottom: 0;">已服药 ({{doneList.length}})</view>
+          <text class="toggle-icon">{{showDone ? '▾' : '▸'}}</text>
+        </view>
+        <block wx:if="{{showDone}}">
+          <view
+            class="med-item done"
+            wx:for="{{doneList}}"
+            wx:key="index"
+          >
+            <view class="med-check checked" bindtap="onUntakeMedicine" data-logid="{{item.logId}}">
+              <view class="check-circle">
+                <text class="check-icon">✓</text>
+              </view>
+            </view>
+            <view class="med-info">
+              <view class="med-name line-through">{{item.medicine.name}}</view>
+              <view class="med-detail">
+                <text class="med-dosage">{{item.medicine.dosage}}</text>
+                <text class="med-time-tag">⏰ {{item.scheduledTime}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 今日全部完成 -->
+      <view wx:if="{{todayList.length > 0 && undoneList.length === 0}}" class="all-done-banner">
+        <view class="done-emoji">🎉</view>
+        <view class="done-text">{{selectedDateLabel}}的药都吃完啦！</view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{todayList.length === 0}}" class="empty-state">
+        <view class="empty-icon">💊</view>
+        <view class="empty-text">{{selectedDateLabel}}无需服药</view>
+        <view class="empty-hint" wx:if="{{stats.totalMedicines === 0}}">点击右下角按钮添加药品吧</view>
+        <view class="empty-hint" wx:else>根据服药频率，{{selectedDateLabel}}没有需要服用的药品</view>
+      </view>
+    </block>
+
+    <!-- 药品管理视图 -->
+    <block wx:if="{{activeTab === 'manage'}}">
+      <view wx:if="{{allMedicines.length > 0}}" class="med-section">
+        <view
+          class="manage-card"
+          wx:for="{{allMedicines}}"
+          wx:key="id"
+          bindtap="onEditMedicine"
+          data-id="{{item.id}}"
+        >
+          <view class="manage-icon">{{item.icon}}</view>
+          <view class="manage-info">
+            <view class="manage-name">
+              {{item.name}}
+              <text wx:if="{{!item.enabled}}" class="disabled-tag">已停用</text>
+            </view>
+            <view class="manage-detail">{{item.dosage}} · {{item.frequencyLabel}} · {{item.timesLabel}}</view>
+          </view>
+          <view class="manage-delete" catchtap="onDeleteMedicine" data-id="{{item.id}}" data-name="{{item.name}}">✕</view>
+        </view>
+      </view>
+      <view wx:if="{{allMedicines.length === 0}}" class="empty-state">
+        <view class="empty-icon">💊</view>
+        <view class="empty-text">还没有添加药品</view>
+        <view class="empty-hint">点击右下角按钮开始添加</view>
+      </view>
+    </block>
+
+    <view class="bottom-safe"></view>
+  </view>
+</scroll-view>
+
+<!-- 添加药品按钮 -->
+<view class="fab-btn" bindtap="onAddMedicine">
+  <text class="fab-icon">+</text>
+</view>

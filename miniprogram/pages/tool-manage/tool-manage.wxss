@@ -1,0 +1,94 @@
+/**tool-manage.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF5F5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.manage-container {
+  padding: 30rpx;
+}
+
+.tip-bar {
+  display: flex;
+  align-items: center;
+  background: #FFF8E1;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 30rpx;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #F57C00;
+}
+
+.tool-list {
+  background: white;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 139, 167, 0.10);
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.tool-row:last-child {
+  border-bottom: none;
+}
+
+.tool-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.tool-icon {
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.tool-info {
+  flex: 1;
+}
+
+.tool-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6rpx;
+  display: flex;
+  align-items: center;
+}
+
+.tool-tag {
+  background: linear-gradient(135deg, #FFE0E8 0%, #FFD6C0 100%);
+  color: #FF8BA7;
+  font-size: 18rpx;
+  font-weight: 500;
+  padding: 4rpx 12rpx;
+  border-radius: 16rpx;
+  margin-left: 12rpx;
+}
+
+.tool-desc {
+  font-size: 24rpx;
+  color: #999;
+}

@@ -1,0 +1,141 @@
+<!--gift-add.wxml - 添加/编辑人情记录-->
+<navigation-bar title="{{isEdit ? '编辑记录' : '添加记录'}}" back="{{true}}" color="white" background="#FF8BA7"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y>
+  <view class="form-container">
+
+    <!-- 方向选择 -->
+    <view class="section">
+      <view class="section-title">🔄 记录类型</view>
+      <view class="direction-tabs">
+        <view
+          class="direction-tab {{direction === 'send' ? 'active send-active' : ''}}"
+          bindtap="onDirectionChange"
+          data-direction="send"
+        >
+          <text class="tab-icon">🎁</text>
+          <text class="tab-text">我送出</text>
+        </view>
+        <view
+          class="direction-tab {{direction === 'receive' ? 'active receive-active' : ''}}"
+          bindtap="onDirectionChange"
+          data-direction="receive"
+        >
+          <text class="tab-icon">🧧</text>
+          <text class="tab-text">我收到</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系人 -->
+    <view class="section">
+      <view class="section-title">👤 联系人</view>
+      <view class="input-wrap">
+        <input
+          class="form-input"
+          placeholder="输入联系人姓名"
+          placeholder-style="color: #ccc;"
+          value="{{contactName}}"
+          bindinput="onContactInput"
+          bindfocus="onContactFocus"
+          bindblur="onContactBlur"
+        />
+      </view>
+      <!-- 联系人快速选择 -->
+      <view class="contact-suggestions" wx:if="{{showContactPicker}}">
+        <view
+          class="suggestion-item"
+          wx:for="{{existingContacts}}"
+          wx:key="*this"
+          wx:if="{{!contactName || item.indexOf(contactName) >= 0}}"
+          bindtap="onSelectContact"
+          data-name="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 金额 -->
+    <view class="section">
+      <view class="section-title">💰 金额</view>
+      <view class="input-wrap amount-wrap">
+        <text class="amount-prefix">¥</text>
+        <input
+          class="form-input amount-input"
+          type="digit"
+          placeholder="输入金额"
+          placeholder-style="color: #ccc;"
+          value="{{amount}}"
+          bindinput="onAmountInput"
+        />
+      </view>
+      <!-- 快捷金额 -->
+      <view class="quick-amounts">
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="200">200</view>
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="500">500</view>
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="600">600</view>
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="800">800</view>
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="1000">1000</view>
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="1600">1600</view>
+        <view class="quick-amount" bindtap="onQuickAmount" data-value="2000">2000</view>
+      </view>
+    </view>
+
+    <!-- 原因 -->
+    <view class="section">
+      <view class="section-title">📋 原因</view>
+      <picker mode="selector" range="{{reasons}}" value="{{reasonIndex}}" bindchange="onReasonChange">
+        <view class="picker-wrap">
+          <text class="picker-value" wx:if="{{reasonIndex >= 0}}">{{reasons[reasonIndex]}}</text>
+          <text class="picker-placeholder" wx:else>选择送礼原因</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+      <!-- 自定义原因输入 -->
+      <view class="input-wrap" wx:if="{{reasonIndex >= 0 && reasons[reasonIndex] === '其他'}}">
+        <input
+          class="form-input"
+          placeholder="请输入具体原因"
+          placeholder-style="color: #ccc;"
+          value="{{customReason}}"
+          bindinput="onCustomReasonInput"
+        />
+      </view>
+    </view>
+
+    <!-- 日期 -->
+    <view class="section">
+      <view class="section-title">📅 日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-wrap">
+          <text class="picker-value">{{date}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="section">
+      <view class="section-title">✏️ 备注（可选）</view>
+      <view class="input-wrap">
+        <textarea
+          class="form-textarea"
+          placeholder="添加备注信息..."
+          placeholder-style="color: #ccc;"
+          value="{{note}}"
+          bindinput="onNoteInput"
+          maxlength="200"
+          auto-height
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="onSave">
+      {{isEdit ? '保存修改' : '添加记录'}}
+    </view>
+  </view>
+
+  <view class="bottom-safe"></view>
+</scroll-view>

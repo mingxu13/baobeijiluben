@@ -1,0 +1,85 @@
+/**tools.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF5F5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.tools-container {
+  padding: 30rpx;
+}
+
+/* 工具卡片 */
+.tool-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: white;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 139, 167, 0.10);
+}
+
+.tool-icon {
+  font-size: 56rpx;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+
+.tool-info {
+  flex: 1;
+}
+
+.tool-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.tool-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.tool-tag {
+  background: linear-gradient(135deg, #FFE0E8 0%, #FFD6C0 100%);
+  color: #FF8BA7;
+  font-size: 20rpx;
+  font-weight: 500;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.tool-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  flex-shrink: 0;
+}
+
+/* 更多工具提示 */
+.more-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 40rpx;
+}
+
+.more-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.more-text {
+  font-size: 26rpx;
+  color: #ccc;
+}
