@@ -15,9 +15,22 @@ Component({
   pageLifetimes: {
     show() {
       this.loadTools()
+      this.syncTabBar(1)
     },
   },
   methods: {
+    // 同步自定义 tabBar 高亮态（Skyline 下 getTabBar 为异步回调形式）
+    syncTabBar(selected: number) {
+      const inst = this as any
+      if (typeof inst.getTabBar === 'function') {
+        inst.getTabBar((tabBar: any) => {
+          if (tabBar) {
+            tabBar.setData({ selected })
+          }
+        })
+      }
+    },
+
     loadTools() {
       const toolList = getVisibleTools()
       this.setData({

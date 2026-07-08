@@ -28,11 +28,29 @@ Component({
       if (bannerHidden) {
         this.setData({ showBanner: false })
       }
+      this.syncTabBar(2)
+    },
+  },
+  pageLifetimes: {
+    show() {
+      this.syncTabBar(2)
     },
   },
   methods: {
     onToolManage() {
       wx.navigateTo({ url: '/pages/tool-manage/tool-manage' })
+    },
+
+    // 同步自定义 tabBar 高亮态（Skyline 下 getTabBar 为异步回调形式）
+    syncTabBar(selected: number) {
+      const inst = this as any
+      if (typeof inst.getTabBar === 'function') {
+        inst.getTabBar((tabBar: any) => {
+          if (tabBar) {
+            tabBar.setData({ selected })
+          }
+        })
+      }
     },
 
     onDataBackup() {

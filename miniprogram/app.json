@@ -20,6 +20,7 @@
     "pages/tool-manage/tool-manage"
   ],
   "tabBar": {
+    "custom": true,
     "color": "#999999",
     "selectedColor": "#FF8BA7",
     "backgroundColor": "#ffffff",

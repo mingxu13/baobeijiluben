@@ -13,6 +13,7 @@ page {
 
 .profile-container {
   padding: 30rpx;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
 }
 
 /* 头像区域 */

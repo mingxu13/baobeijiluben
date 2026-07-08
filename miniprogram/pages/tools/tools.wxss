@@ -13,6 +13,7 @@ page {
 
 .tools-container {
   padding: 30rpx;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
 }
 
 /* 工具卡片 */

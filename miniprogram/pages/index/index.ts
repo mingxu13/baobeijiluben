@@ -15,9 +15,22 @@ Component({
   pageLifetimes: {
     show() {
       this.loadRecords()
+      this.syncTabBar(0)
     },
   },
   methods: {
+    // 同步自定义 tabBar 高亮态（Skyline 下 getTabBar 为异步回调形式）
+    syncTabBar(selected: number) {
+      const inst = this as any
+      if (typeof inst.getTabBar === 'function') {
+        inst.getTabBar((tabBar: any) => {
+          if (tabBar) {
+            tabBar.setData({ selected })
+          }
+        })
+      }
+    },
+
     loadRecords() {
       const records = getRecords()
       const groups = groupRecordsByDate(records)
