@@ -2,6 +2,5 @@
   "usingComponents": {
     "navigation-bar": "/components/navigation-bar/navigation-bar"
   },
-  "renderer": "webview",
   "navigationStyle": "custom"
 }
