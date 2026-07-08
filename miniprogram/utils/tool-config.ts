@@ -18,7 +18,7 @@ export const ALL_TOOLS: ToolDef[] = [
     id: 'gift_book',
     icon: '🧧',
     title: '人情记账本',
-    desc: '记录人情往来，送礼收礼一目了然',
+    desc: '记录人情往来，送礼收礼心中有数',
     url: '/pages/gift/gift',
     defaultVisible: true,
   },
